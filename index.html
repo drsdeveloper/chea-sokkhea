@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chea Sokkhea</title>
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Devicon for Icons -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <!-- Link to external custom CSS file -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <!-- Iconify Icons -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  </head>
+  <body
+    class="animated-mesh-bg text-white font-sans overflow-x-hidden selection:bg-purple-500 selection:text-white relative">
+    <!-- JAVASCRIPT PARTICLE ENGINE CANVAS -->
+    <canvas
+      id="particleCanvas"
+      class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-60"></canvas>
+
+    <!-- 1. HERO SECTION -->
+    <section
+      id="hero"
+      class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/40 z-10"></div>
+
+      <!-- Floating Particles Layer -->
+      <div class="absolute inset-0 z-10 pointer-events-none opacity-40">
+        <div
+          class="absolute w-3 h-3 bg-purple-500 rounded-full top-1/4 left-1/4 animate-float"></div>
+        <div
+          class="absolute w-2 h-2 bg-cyan-400 rounded-full top-2/3 right-1/4 animate-float float-delay-2"></div>
+        <div
+          class="absolute w-4 h-4 bg-pink-500 rounded-full bottom-1/4 left-1/3 animate-float float-delay-4"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-20 text-center px-4 max-w-4xl">
+        <h1
+          class="text-5xl md:text-8xl font-black tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400">
+          CHEA SOKKHEA
+        </h1>
+        <div class="h-12 flex justify-center items-center mb-8">
+          <span
+            class="text-xl md:text-3xl font-medium tracking-wide text-purple-400 animate-typing">
+            Accounting, Sale, Design & Programming
+          </span>
+        </div>
+        <div
+          class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a
+            href="#portfolio"
+            class="glow-btn bg-purple-600 hover:bg-purple-700 text-white font-bold px-8 py-4 rounded-full tracking-wider transition-all duration-300 transform hover:scale-105 active:scale-95">
+            VIEW WORK
+          </a>
+          <a
+            href="#contact"
+            class="border border-white/30 bg-white/5 hover:bg-white/10 text-white font-bold px-8 py-4 rounded-full tracking-wider transition-all duration-300 backdrop-blur-sm">
+            CONTACT ME
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a
+        href="#about"
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 text-white/50 hover:text-white transition-colors animate-bounce">
+        <i class="fa-solid fa-chevron-down text-2xl"></i>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section
+      id="about"
+      class="reveal min-h-screen py-24 px-6 md:px-12 lg:px-24 relative z-20 space-y-24">
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Side: Profile Photo -->
+        <div
+          class="relative group mx-auto lg:mx-0 max-w-md lg:max-w-none w-full">
+          <div
+            class="absolute -inset-1.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl blur opacity-60 group-hover:opacity-100 transition duration-1000"></div>
+          <div
+            class="relative overflow-hidden rounded-xl bg-zinc-900 aspect-square">
+            <img
+              src="./assets/img/Profile.jpg"
+              alt="Chea Sokkhea Profile"
+              class="object-fill transition-transform duration-700 ease-out group-hover:scale-110" />
+          </div>
+        </div>
+
+        <!-- Right Side: Bio & Tools -->
+        <div class="space-y-6">
+          <h2
+            class="text-4xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-8">
+            ABOUT ME
+          </h2>
+          <div class="grid grid-cols-2 gap-3 text-sm text-gray-300 mt-6">
+            <p class="text-gray-400 text-sm">
+              <span class="text-gray-100">Full Name :</span> Chea Sokkhea
+            </p>
+            <p class="text-gray-400 text-sm">
+              <span class="text-gray-100">Gender :</span> Male
+            </p>
+            <p class="text-gray-400 text-sm">
+              <span class="text-gray-100">Nationality :</span> Khmer
+            </p>
+            <p class="text-gray-400 text-sm">
+              <span class="text-gray-100">Date of Birth :</span> 23 November
+              2004
+            </p>
+            <p class="text-gray-400 text-sm">
+              <span class="text-gray-100">Place of Birth :</span> Ang Khmao
+              Village, Ang Khmao Commune, Somrong Tong District, Kampong Spue
+              Province
+            </p>
+            <p class="text-gray-400 text-sm">
+              <span class="text-gray-100">Status :</span> Single
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 border-y border-white/10 py-6">
+            <div>
+              <h4 class="text-3xl font-black text-white">1.5</h4>
+              <p class="text-gray-500 text-sm tracking-wider uppercase">
+                Years Experience
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold tracking-wider text-gray-400 uppercase mb-4">
+              My Arsenal / Tools
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <iconify-icon icon="logos:adobe-after-effects"></iconify-icon>
+                <span class="text-sm text-gray-300">After Effects</span>
+              </div>
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <iconify-icon icon="logos:adobe-photoshop"></iconify-icon>
+                <span class="text-sm text-gray-300">Photoshop</span>
+              </div>
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <img
+                  src="https://api.iconify.design/logos:figma.svg"
+                  alt="Figma Icon" />
+                <span class="text-sm text-gray-300">Figma</span>
+              </div>
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <img
+                  src="https://img.icons8.com/color/48/microsoft-word-2019.png"
+                  alt="Word Icon"
+                  width="20"
+                  height="20" />
+                <span class="text-sm text-gray-300">Word</span>
+              </div>
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <img
+                  src="https://img.icons8.com/color/48/microsoft-excel-2019.png"
+                  alt="Word Icon"
+                  width="20"
+                  height="20" />
+                <span class="text-sm text-gray-300">Excel</span>
+              </div>
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <img
+                  src="https://img.icons8.com/color/48//microsoft-powerpoint-2019.png"
+                  alt="Word Icon"
+                  width="20"
+                  height="20" />
+                <span class="text-sm text-gray-300">Powerpoint</span>
+              </div>
+              <div
+                class="p-3 bg-white/5 rounded-lg border border-white/10 flex items-center space-x-2">
+                <i class="devicon-vscode-plain colored"></i>
+                <span class="text-sm text-gray-300">VSCode</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience & Education Grid -->
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 pt-12 border-t border-white/10">
+        <div class="space-y-8">
+          <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-briefcase text-purple-400 text-2xl"></i>
+            <h3 class="text-2xl font-bold tracking-tight">Work Experience</h3>
+          </div>
+          <div
+            class="relative border-l-2 border-purple-500/30 pl-6 ml-3 space-y-8">
+            <div class="relative">
+              <div
+                class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-black"></div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-purple-400"
+                >2025 - 2026</span
+              >
+              <h4 class="text-xl font-bold text-white mt-1">Accounting</h4>
+              <p class="text-sm text-gray-400 font-medium">
+                Pixel Craft Agency
+              </p>
+              <p class="text-sm text-gray-500 mt-2">
+                Designed interactive landing pages, UI wireframes in Figma, and
+                custom marketing vector illustrations.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-graduation-cap text-pink-400 text-2xl"></i>
+            <h3 class="text-2xl font-bold tracking-tight">Education</h3>
+          </div>
+          <div
+            class="relative border-l-2 border-pink-500/30 pl-6 ml-3 space-y-8">
+            <div class="relative">
+              <div
+                class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-black"></div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-pink-400"
+                >2012 - 2019</span
+              >
+              <h4 class="text-xl font-bold text-white mt-1">
+                Ang Kchao Secondary School
+              </h4>
+              <p class="text-sm text-gray-400 font-medium">
+                <span class="font-bold">Status :</span> Graduated
+              </p>
+            </div>
+            <div class="relative">
+              <div
+                class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-black"></div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-pink-400"
+                >2019 - 2022</span
+              >
+              <h4 class="text-xl font-bold text-white mt-1">
+                Dy Pok High School
+              </h4>
+              <p class="text-sm text-gray-400 font-medium">
+                <span class="font-bold">Status :</span> Graduated with BACII
+                Examination
+              </p>
+            </div>
+            <div class="relative">
+              <div
+                class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-black"></div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-pink-400"
+                >2022-2023</span
+              >
+              <h4 class="text-xl font-bold text-white mt-1">
+                Vathanak International School
+              </h4>
+            </div>
+            <div class="relative">
+              <div
+                class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-pink-500 border-4 border-black"></div>
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-pink-400"
+                >2024</span
+              >
+              <h4 class="text-xl font-bold text-white mt-1">
+                The University of Cambodia
+              </h4>
+              <p class="text-sm text-gray-400 font-medium">
+                <span class="font-bold">Status :</span> Studying in computer
+                science science Examination
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSTER SHOWCASE -->
+    <section
+      id="portfolio"
+      class="reveal py-24 relative z-20 px-6 md:px-12 lg:px-24">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+          <div>
+            <h2 class="text-4xl font-bold tracking-tight">POSTER</h2>
+            <div class="h-1 w-16 bg-purple-500 mt-4"></div>
+          </div>
+        </div>
+
+        <!-- Masonry Grid Layout -->
+        <div
+          id="portfolio-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[280px]">
+          <!-- Poster Item 1 -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 md:row-span-2 shadow-xl">
+            <img
+              src="./assets/img/food-indo1.jpg"
+              alt="Poster Art"
+              class="absolute inset-0 w-full object-contain group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-0 p-6 z-10 pointer-events-none">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Poster / Design</span
+              >
+              <h4 class="text-xl font-bold text-white">Food Indo Poster</h4>
+            </div>
+          </div>
+
+          <!-- Poster Item 2 -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 md:row-span-2 shadow-xl">
+            <img
+              src="./assets/img/jordan4-1.jpg"
+              alt="Poster Art"
+              class="absolute inset-0 w-full object-contain group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-0 p-6 z-10 pointer-events-none">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Poster / Design</span
+              >
+              <h4 class="text-xl font-bold text-white">Jordan Shoes Poster</h4>
+            </div>
+          </div>
+
+          <!-- Poster Item 3 -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 md:row-span-2 shadow-xl">
+            <img
+              src="./assets/img/juiee.jpg"
+              alt="Poster Art"
+              class="absolute inset-0 w-full object-contain group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-0 p-6 z-10 pointer-events-none">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Poster / Design</span
+              >
+              <h4 class="text-xl font-bold text-white">Orange Juice Poster</h4>
+            </div>
+          </div>
+
+          <!-- Poster Item 4 -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 md:row-span-2 shadow-xl">
+            <img
+              src="./assets/img/no-name.jpg"
+              alt="Poster Art"
+              class="absolute inset-0 w-full object-contain group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <div class="absolute bottom-0 p-6 z-10 pointer-events-none">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-purple-400 bg-purple-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Poster / Design</span
+              >
+              <h4 class="text-xl font-bold text-white">Pixion Burger Poster</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT IMAGE -->
+    <section
+      id="projects"
+      class="reveal py-24 relative z-20 px-6 md:px-12 lg:px-24">
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+          <div>
+            <h2 class="text-4xl font-bold tracking-tight">PORTFOLIO</h2>
+            <div class="h-1 w-16 bg-purple-500 mt-4"></div>
+          </div>
+        </div>
+
+        <!-- Masonry Grid Layout -->
+        <div
+          id="portfolio-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[280px]">
+          <!-- Login Form -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 shadow-xl"
+            data-category="design">
+            <img
+              src="./assets/project/6.png"
+              alt="Branding Concept"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-6 z-10">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Project Image</span
+              >
+              <h4 class="text-xl font-bold text-white">Login Form</h4>
+            </div>
+          </div>
+
+          <!-- Register Form -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 shadow-xl"
+            data-category="design">
+            <img
+              src="./assets/project/1.png"
+              alt="Branding Concept"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-6 z-10">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Project Image</span
+              >
+              <h4 class="text-xl font-bold text-white">Register Form</h4>
+            </div>
+          </div>
+
+          <!-- Header -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 shadow-xl"
+            data-category="design">
+            <img
+              src="./assets/project/2.png"
+              alt="Branding Concept"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-6 z-10">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Project Image</span
+              >
+              <h4 class="text-xl font-bold text-white">Homepage Header</h4>
+            </div>
+          </div>
+
+          <!-- Main -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 shadow-xl"
+            data-category="design">
+            <img
+              src="./assets/project/3.png"
+              alt="Branding Concept"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-6 z-10">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Project Image</span
+              >
+              <h4 class="text-xl font-bold text-white">Main Body</h4>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 shadow-xl"
+            data-category="design">
+            <img
+              src="./assets/project/4.png"
+              alt="Branding Concept"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-6 z-10">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Project Image</span
+              >
+              <h4 class="text-xl font-bold text-white">Footer</h4>
+            </div>
+          </div>
+
+          <!-- Contact Page -->
+          <div
+            class="portfolio-item relative group overflow-hidden rounded-xl bg-zinc-900 shadow-xl"
+            data-category="design">
+            <img
+              src="./assets/project/5.png"
+              alt="Branding Concept"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-90 transition-all duration-700" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 p-6 z-10">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded mb-2 inline-block"
+                >Project Image</span
+              >
+              <h4 class="text-xl font-bold text-white">Contact Page</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILL SECTION -->
+    <section
+      id="skills"
+      class="reveal py-24 relative z-20 px-6 md:px-12 lg:px-24">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold tracking-tight">SKILLS</h2>
+          <div class="h-1 w-20 bg-purple-500 mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] cursor-pointer">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-purple-500/10 rounded-xl text-purple-400 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+              <i class="devicon-cplusplus-plain"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">C++ Programming</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Where you have the power to control every single byte of memory,
+              and the responsibility not to shoot yourself in the foot while
+              doing it.
+            </p>
+          </div>
+          <div
+            class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(74,147,234,0.2)] cursor-pointer">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-blue-500/10 rounded-xl text-blue-400 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+              <i class="devicon-java-plain"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Java Programming</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Dynamic typography, clean lower-thirds, and complex intro logo
+              animations.
+            </p>
+          </div>
+          <div
+            class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:border-orange-500/50 hover:shadow-[0_0_30px_rgba(255,137,4,0.2)] cursor-pointer">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-orange-500/10 rounded-xl text-orange-400 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+              <i class="devicon-html5-plain"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Design Web (HTML, CSS)</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              It's the art of building a flawless, beautiful digital mansion,
+              only to have a single missing semicolon reduce it to a pile of
+              structural rubble.
+            </p>
+          </div>
+          <div
+            class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(0,211,243,0.2)] cursor-pointer">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-cyan-500/10 rounded-xl text-cyan-400 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+              <i class="fa-solid fa-file-word"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Microsft Word</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Move a single image 1 millimeter to the left, and watch it
+              violently banish your entire bibliography to an alternate
+              dimension.
+            </p>
+          </div>
+          <div
+            class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:border-green-500/50 hover:shadow-[0_0_30px_rgba(5,223,114,0.2)] cursor-pointer">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-green-500/10 rounded-xl text-green-400 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Microsoft Excel</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              The world’s most powerful database, entirely powered by people who
+              are terrified that typing 01 will permanently turn their serial
+              numbers into a date in 1900.
+            </p>
+          </div>
+          <div
+            class="glass-card p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:border-red-500/50 hover:shadow-[0_0_30px_rgba(255,100,103,0.2)] cursor-pointer">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-red-500/10 rounded-xl text-red-400 text-2xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+              <i class="fa-solid fa-file-powerpoint"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Microsoft PowerPoint</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Where a 45-minute meeting is kept alive entirely by the hope that
+              the next slide has a cool star-wipe transition
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGE SECTION -->
+    <section
+      id="language"
+      class="reveal py-24 relative z-20 px-6 overflow-hidden">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold tracking-tight">LANGUAGES</h2>
+        </div>
+
+        <!-- Progress bars container -->
+        <div class="space-y-6 max-w-2xl mx-auto">
+          <!-- Khmer Progress Bar -->
+          <div>
+            <div class="flex justify-between mb-2 text-sm font-semibold">
+              <span>Khmer</span>
+              <span>100% (Native)</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 rounded-full h-4 dark:bg-gray-700 overflow-hidden">
+              <div
+                class="progress-bar-animation bg-green-600 h-4 rounded-full transition-all duration-500 ease-out"
+                style="--grow-width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- English Progress Bar -->
+          <div>
+            <div class="flex justify-between mb-2 text-sm font-semibold">
+              <span>English</span>
+              <span>60%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 rounded-full h-4 dark:bg-gray-700 overflow-hidden">
+              <div
+                class="progress-bar-animation bg-yellow-500 h-4 rounded-full transition-all duration-500 ease-out"
+                style="--grow-width: 60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      id="contact"
+      class="relative z-20 bg-black/70 border-t border-white/10 py-14 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto grid gap-10 md:grid-cols-3">
+        <div class="space-y-4">
+          <h3 class="text-2xl font-bold text-white">Chea Sokkhea</h3>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Digital creator blending design, motion, and web experiences for
+            brands that demand bold visuals and memorable storytelling.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h4
+            class="text-sm font-semibold uppercase tracking-widest text-gray-400">
+            Navigate
+          </h4>
+          <div class="grid grid-cols-2 gap-3 text-sm text-gray-300">
+            <a href="#hero" class="footer-link">Home</a>
+            <a href="#about" class="footer-link">About</a>
+            <a href="#services" class="footer-link">Services</a>
+            <a href="#portfolio" class="footer-link">Poster</a>
+            <a href="#projects  " class="footer-link">Project</a>
+            <a href="#skills" class="footer-link">Skill</a>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h4
+            class="text-sm font-semibold uppercase tracking-widest text-gray-400">
+            Contact Information
+          </h4>
+          <p class="flex items-center gap-3">
+            <i
+              class="fa-solid fa-phone text-xs text-gray-400 w-4 text-center"></i>
+            <span>+855 97 590 7436</span>
+          </p>
+          <p class="flex items-center gap-3">
+            <i
+              class="fa-solid fa-location-dot text-xs text-gray-400 w-4 text-center"></i>
+            <span
+              >East Chong Thnol Village,Tuek Thla district, Sen Sok, Phnom Penh,
+              Cambodia</span
+            >
+          </p>
+          <div
+            class="flex items-center justify-center md:justify-start gap-3 pt-2">
+            <a
+              href="https://www.facebook.com/share/1T5q2SjWUb/?mibextid=wwXIfr"
+              class="footer-social"
+              target="_blank"
+              aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a
+              href="mailto:cheasokkhea332266@icloud.com"
+              class="footer-social"
+              target="_blank"
+              aria-label="mail">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a
+              href="https://t.me/chhea_sokkhea_11"
+              class="footer-social"
+              target="_blank"
+              aria-label="mail">
+              <i class="fa-brands fa-telegram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center text-xs text-gray-500 tracking-widest">
+        &copy; 2026, made by DRS-Developer. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Link to external interaction JavaScript logic file -->
+    <script src="./assets/js/script.js"></script>
+  </body>
+</html>

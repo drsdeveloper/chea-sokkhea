@@ -1,0 +1,133 @@
+/* Custom Background & Core Canvas System Styles */
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.8);
+  }
+}
+@keyframes ambientBg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Ambient Moving Gradient Backdrop Mesh */
+.animated-mesh-bg {
+  background: linear-gradient(-45deg, #000000, #090514, #11031c, #020b14);
+  background-size: 400% 400%;
+  animation: ambientBg 18s ease infinite;
+}
+
+/* Dynamic Animation Triggers */
+.animate-typing {
+  overflow: hidden;
+  border-right: 3px solid #a855f7;
+  white-space: nowrap;
+  animation:
+    typing 3.5s steps(30, end) infinite alternate,
+    blink 0.75s step-end infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-delay-2 {
+  animation-delay: 2s;
+}
+
+.float-delay-4 {
+  animation-delay: 4s;
+}
+
+.glow-btn {
+  animation: pulseGlow 3s infinite;
+}
+
+/* Glassmorphic Panel Overrides */
+.glass-card {
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Scroll Window On-Enter Reveal States */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-link {
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #a855f7;
+}
+
+.footer-social {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  color: #cbd5e1;
+  transition: all 0.25s ease;
+}
+
+.footer-social:hover {
+  background: rgba(168, 85, 247, 0.12);
+  color: #a855f7;
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.progress-bar-animation {
+  width: 0;
+}
+
+.enableProgressBarAnimation {
+  width: var(--grow-width);
+  transition: width 2s ease-out;
+}

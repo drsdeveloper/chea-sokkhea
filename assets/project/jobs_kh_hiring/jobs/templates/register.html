@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <title>ចុះឈ្មោះប្រើប្រាស់ | Khmer Hiring</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-dark: #0a1230;
+            --accent-red: #dc3545;
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            /* ប្តូររូបភាពទៅជា File រូបភាពពិតប្រាកដ និងមានគុណភាពខ្ពស់ */
+            background: linear-gradient(rgba(10, 18, 48, 0.8), rgba(10, 18, 48, 0.8)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Battambang', sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h2, label, .btn {
+            font-family: 'Kantumruy Pro', sans-serif;
+        }
+
+        /* បន្ថែម Animation ពេលទំព័រ Load */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 50px 40px;
+            color: white;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #fff, #ffccd0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Input Styling */
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .input-group-custom:focus-within {
+            border-bottom-color: var(--accent-red);
+        }
+
+        .input-group-custom input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 10px 40px 10px 5px;
+            font-size: 16px;
+        }
+
+        .input-group-custom label {
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            pointer-events: none;
+            transition: 0.3s ease all;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-group-custom input:focus ~ label,
+        .input-group-custom input:valid ~ label {
+            top: -22px;
+            font-size: 13px;
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .input-group-custom i {
+            position: absolute;
+            right: 10px;
+            top: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Button Style */
+        .btn-register {
+            background: var(--accent-red);
+            color: white;
+            border-radius: 15px;
+            font-weight: 700;
+            padding: 14px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.4);
+            text-transform: uppercase;
+        }
+
+        .btn-register:hover {
+            background: #ff4d5e;
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(220, 53, 69, 0.5);
+            color: white;
+        }
+
+        .text-danger-msg {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .login-link a {
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 2px;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            color: var(--accent-red);
+            border-bottom-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-card">
+    <form method="post">
+        {% csrf_token %}
+
+        <h2>បង្កើតគណនីថ្មី</h2>
+
+        <div class="input-group-custom">
+            <input type="text" name="name" required autocomplete="off">
+            <label>ឈ្មោះពេញ</label>
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div class="input-group-custom">
+            <input type="email" name="email" required autocomplete="off">
+            <label>អ៊ីមែល</label>
+            <i class="bi bi-envelope-at-fill"></i>
+        </div>
+
+        <div class="input-group-custom">
+            <input type="password" name="password" id="password" required>
+            <label>លេខសម្ងាត់</label>
+            <i class="bi bi-lock-fill"></i>
+        </div>
+
+        <div class="input-group-custom">
+            <input type="password" name="confirm" id="confirmPassword" required>
+            <label>បញ្ជាក់លេខសម្ងាត់</label>
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="showPass" onclick="togglePassword()">
+            <label class="form-check-label text-white-50" for="showPass" style="font-size: 0.9rem; cursor: pointer;">
+                បង្ហាញលេខសម្ងាត់
+            </label>
+        </div>
+
+        {% if error %}
+            <div class="text-danger-msg">
+                <i class="bi bi-exclamation-circle-fill me-2"></i> {{ error }}
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-register w-100">
+            ចុះឈ្មោះឥឡូវនេះ
+        </button>
+
+        <p class="login-link">
+            មានគណនីរួចហើយមែនទេ? 
+            <a href="{% url 'login' %}">ចូលប្រើប្រាស់</a>
+        </p>
+    </form>
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const confirm = document.getElementById("confirmPassword");
+        const type = password.type === "password" ? "text" : "password";
+        password.type = type;
+        confirm.type = type;
+    }
+</script>
+
+</body>
+</html>
